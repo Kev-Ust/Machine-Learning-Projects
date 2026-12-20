@@ -85,6 +85,9 @@ Types of Glass (Class Label – y)
 
 7 Headlight glass (automotive headlamp)
 
+
+
+
 Id number (1–214)
 ➝ Kimlik numarası
 
@@ -124,6 +127,8 @@ Fe (Iron)
 ➝ Demir
 
 
+
+
 Cam Türleri (Sınıf Etiketi – y)
 
 1	  İşlenmiş bina camı (float glass)
@@ -139,6 +144,9 @@ Cam Türleri (Sınıf Etiketi – y)
 6	  Sofra camı
 
 7	  Far camı (otomotiv headlamp)
+
+
+
 
 ```python
 import pandas as pd
