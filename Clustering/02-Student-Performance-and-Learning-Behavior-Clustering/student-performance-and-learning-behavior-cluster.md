@@ -282,43 +282,59 @@ from sklearn.metrics import silhouette_score
 ```
 
 ```python
-def test_clustering(x, k=3):
-    
-    labels = KMeans(n_clusters=k, random_state=42, n_init=10)\
-             .fit_predict(x_scaled)
-    return silhouette_score(x_scaled, labels)
+def test_clustering(x, k=5):
 
-print("Behavior:", test_clustering(x_behavior))
-print("Psychology:", test_clustering(x_psy))
-print("Resource:", test_clustering(x_resource))
-```
+    # Scale the selected feature set
+    x_scaled = StandardScaler().fit_transform(x)
 
-```text
-Behavior: 0.07388938170000406
-Psychology: 0.07388938170000406
-Resource: 0.07388938170000406
+    model = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+
+    labels = model.fit_predict(x_scaled)
+
+    score = silhouette_score(x_scaled, labels)
+
+    return score
 ```
 
 ```python
-import matplotlib.pyplot as plt
+# Calculate Silhouette Scores
+silhouette_scores = {
+    "Behavior": test_clustering(x_behavior),
+    "Psychology": test_clustering(x_psy),
+    "Resource": test_clustering(x_resource)
+}
 
-feature_sets = ["Behavior", "Psychology", "Resource"]
-silhouette_scores = [
-    0.17624751047149942,
-    0.15091571270226287,
-    0.4008012572952439
-]
+for name, score in silhouette_scores.items():
+    print(f"{name}: {score:.4f}")
 
-plt.figure(figsize=(7,5))
-plt.bar(feature_sets, silhouette_scores)
+
+# Compare Silhouette Scores
+plt.figure(figsize=(7, 5))
+
+plt.bar(
+    silhouette_scores.keys(),
+    silhouette_scores.values()
+)
+
 plt.ylabel("Silhouette Score")
 plt.title("Silhouette Score Comparison by Feature Set")
 plt.ylim(0, 1)
 plt.grid(axis="y", alpha=0.3)
+
 plt.show()
 ```
 
-![png](output_29_0.png)
+```text
+Behavior: 0.1812
+Psychology: 0.1582
+Resource: 0.4050
+```
+
+![png](output_29_1.png)
 
 # Elbow Method - Dirsek Yöntemi
 
@@ -332,17 +348,13 @@ from yellowbrick.cluster import KElbowVisualizer
 ```
 
 ```python
-from sklearn.preprocessing import StandardScaler
-from sklearn.cluster import KMeans
-import matplotlib.pyplot as plt
-
-def elbow_method(X, k_range=range(2, 10), title="Elbow Method"):
-    X_scaled = StandardScaler().fit_transform(X)
+def elbow_method(x, k_range=range(2, 10), title="Elbow Method"):
+    x_scaled = StandardScaler().fit_transform(x)
     
     wcss = []
     for k in k_range:
         model = KMeans(n_clusters=k, random_state=42, n_init=10)
-        model.fit(X_scaled)
+        model.fit(x_scaled)
         wcss.append(model.inertia_)
     
     plt.plot(k_range, wcss, marker="o")
